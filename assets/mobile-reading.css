@@ -1,0 +1,108 @@
+@media screen and (max-width: 700px) {
+  html[data-nexus-edition="mobile"] body #lesson-panes #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.has-passage-control-rail {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: max-content max-content max-content !important;
+    gap: 6px !important;
+    min-height: 0 !important;
+    height: max-content !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+  html[data-nexus-edition="mobile"] body #lesson-panes #materials-dialog#materials-dialog:has(.has-passage-control-rail) {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: max-content !important;
+    max-height: none !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.has-passage-control-rail > #passage-control-rail {
+    grid-area: 1 / 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 3px !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.has-passage-control-rail > :is(#material-frame, #empty-view) {
+    grid-area: 2 / 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 65dvh !important;
+    min-height: 320px !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.has-passage-control-rail > #pane-ink-canvas {
+    grid-area: 2 / 1 !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.has-passage-control-rail > #nexus-overview-framing#nexus-overview-framing {
+    grid-area: 3 / 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport.nexus-empty-prompt-column > #nexus-overview-framing {
+    display: none !important;
+  }
+  html[data-nexus-edition="mobile"] body #nexus-overview-framing > [data-lesson-dock]:not([hidden]) {
+    flex: 0 0 auto !important;
+    block-size: auto !important;
+    max-block-size: none !important;
+  }
+  html[data-nexus-edition="mobile"] body #nexus-overview-framing > .nexus-illustrated-visual[data-lesson-dock] .illustrated-stage {
+    flex: 0 0 auto !important;
+    min-height: min(300px, 60dvh) !important;
+    max-height: 70dvh !important;
+  }
+  html[data-nexus-edition="mobile"] body #passage-control-rail :is(button,summary) {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  html[data-nexus-edition="mobile"] body #passage-control-rail :is(.pane-ink-tools,.lesson-column-navigation) {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: auto !important;
+    max-width: 100% !important;
+    gap: 3px !important;
+  }
+  html[data-nexus-edition="mobile"] body #passage-control-rail :is(.pane-ink-tools,.lesson-column-navigation)[hidden] {
+    display: none !important;
+  }
+  html[data-nexus-edition="mobile"] body #nexus-overview-framing > :not([hidden]) {
+    scroll-margin-block-start: 12px;
+  }
+  html[data-nexus-edition="mobile"] body #objective-phase-progress .objective-phase-segment {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+  html[data-nexus-edition="mobile"] body #objective-phase-progress .objective-phase-label {
+    font-size: clamp(11px, 3.2vw, 15px) !important;
+  }
+  html[data-nexus-edition="mobile"] body #objective-text#objective-text#objective-text {
+    font-size: clamp(18px, 5vw, 24px) !important;
+    line-height: 1.25 !important;
+  }
+  html[data-nexus-edition="mobile"] body #materials-dialog#materials-dialog
+  #material-content-viewport#material-content-viewport > [hidden] {
+    display: none !important;
+  }
+  html[data-nexus-edition="mobile"] body #nexus-prompt-divider {
+    display: none !important;
+  }
+}
