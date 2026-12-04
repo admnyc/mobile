@@ -31,7 +31,14 @@
       <button type="button" data-open-edia-standards>Standards</button>
     </div>`;
   for (const image of page.querySelectorAll('img')) image.src = logo;
-  viewport.append(page);
+  const workspace = document.createElement('div');
+  workspace.id = 'nexus-edia-workspace';
+  workspace.hidden = true;
+  const standards = document.createElement('aside');
+  standards.id = 'nexus-edia-standards';
+  standards.setAttribute('aria-label', 'Edia standards column');
+  workspace.append(page, standards);
+  viewport.append(workspace);
 
   const field = document.createElement('label');
   field.className = 'classroom-setting-field';
@@ -77,7 +84,7 @@
   function render() {
     const currentMode = mode.get().mode;
     const active = currentMode === 'edia';
-    page.hidden = field.hidden = !active;
+    workspace.hidden = page.hidden = field.hidden = !active;
     if (active && objective.textContent !== ediaObjective) lessonObjective = objective.textContent;
     if (!active && wasActive && currentMode !== 'assessment') showObjective(lessonObjective);
     wasActive = active;
