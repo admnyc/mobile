@@ -1,0 +1,33 @@
+html body {padding:0!important;--nexus-rail-safe-end:0px}
+html body main.shell.shell {display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;margin:0!important;width:100%!important;height:100dvh!important;max-width:none!important;overflow:hidden!important}
+html body main.shell > :not(#learning-header,#lesson-panes) {display:none!important}
+html body #learning-header#learning-header {display:flex!important;flex-direction:column!important;flex:none!important;max-height:48dvh!important;overflow:auto!important;padding:10px!important;margin:0!important;background:#fff!important}
+html body #learning-header > :not(#mobile-lesson-heading,#objective-phase-progress) {display:none!important}
+#mobile-lesson-heading {display:grid;gap:8px;color:#12354c;font:16px/1.4 Arial,sans-serif}
+.mobile-lesson-selectors {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mobile-lesson-selectors label:last-child {grid-column:1/-1}
+.mobile-lesson-selectors label {font-size:12px;font-weight:700;min-width:0}
+.mobile-lesson-selectors select {display:block;width:100%;min-height:36px;font:16px Arial;color:#12354c;background:white;border:1px solid #abc4ca;border-radius:6px}
+.mobile-objective {margin:0;font:16px/1.4 Arial}
+.mobile-math-tools {display:flex;gap:8px}
+.mobile-math-tools button {flex:1;padding:8px;font:600 15px Arial;border:1px solid #87afa4;border-radius:6px;background:#edf8f3;color:#135e68}
+html body #objective-phase-progress#objective-phase-progress {display:grid!important;position:relative!important;inset:auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;margin:8px 0 0!important}
+html body #objective-phase-progress > :not(.objective-phase-segment) {display:none!important}
+html body #objective-phase-progress .objective-phase-segment {padding:5px!important;min-height:44px!important}
+html body #objective-phase-progress :is(.objective-phase-label,.objective-phase-time) {font-size:12px!important}
+html body #lesson-panes#lesson-panes {position:relative!important;inset:auto!important;display:block!important;flex:1 1 0!important;min-height:0!important;height:auto!important;width:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html body #lesson-panes > :not(#materials-dialog,#pane3-tool-layer,#calculator-dialog) {display:none!important}
+html body #materials-dialog#materials-dialog {position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important}
+html body #materials-dialog > :not(#material-content-viewport) {display:none!important}
+html body #materials-dialog #material-content-viewport#material-content-viewport {display:block!important;position:relative!important;inset:auto!important;flex:1 1 0!important;height:100%!important;min-height:0!important;overflow:auto!important}
+html body #material-content-viewport > :not(#material-frame,#empty-view) {display:none!important}
+html body #material-content-viewport #material-frame#material-frame {display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important}
+html body > :not(main.shell,script,style,link,#calculator-dialog) {display:none!important}
+html body #calculator-dialog#calculator-dialog {position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:2147483647!important}
+html body #presentation-toolbar#presentation-toolbar#presentation-toolbar,
+html body #compact-navigation-rail#compact-navigation-rail,
+html body #materials-dialog #material-content-viewport#material-content-viewport > :is(#nexus-overview-framing#nexus-overview-framing,#passage-control-rail,#nexus-prompt-divider,#pane-ink-canvas),
+html body #objective-phase-progress#objective-phase-progress > #objective-passing-time#objective-passing-time {display:none!important}
+html body #materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail {display:block!important;height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important}
+html body #materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail > #material-frame#material-frame {height:100%!important;min-height:100%!important;width:100%!important}
+html body #materials-dialog#materials-dialog #material-content-viewport#material-content-viewport > #nexus-overview-framing#nexus-overview-framing#nexus-overview-framing {display:none!important}
