@@ -32,11 +32,37 @@
   syncObjective();
   const tools = document.createElement('div');
   tools.className = 'mobile-math-tools';
-  for (const [text,id] of [['Calculator','open-ti84-material'],['Desmos','open-desmos-material']]) {
+  const mathDialog = document.createElement('dialog');
+  mathDialog.id = 'mobile-math-dialog';
+  const mathHeader = document.createElement('header');
+  const mathTitle = document.createElement('strong');
+  const mathLink = document.createElement('a');
+  mathLink.textContent = 'Open in new tab ↗';
+  mathLink.target = '_blank';
+  mathLink.rel = 'noopener noreferrer';
+  const closeMath = document.createElement('button');
+  closeMath.type = 'button';
+  closeMath.textContent = '× Close';
+  closeMath.setAttribute('aria-label','Close math tool');
+  closeMath.onclick = () => mathDialog.close();
+  const mathFrame = document.createElement('iframe');
+  mathHeader.append(mathTitle,mathLink,closeMath);
+  mathDialog.append(mathHeader,mathFrame);
+  document.body.append(mathDialog);
+  for (const [text,url] of [
+    ['Calculator','https://ti84calculator.io/ti84calc'],
+    ['Desmos','https://www.desmos.com/calculator']
+  ]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = text;
-    button.onclick = () => document.getElementById(id).click();
+    button.onclick = () => {
+      mathTitle.textContent = text;
+      mathLink.href = url;
+      mathFrame.title = text;
+      if (mathFrame.getAttribute('src') !== url) mathFrame.src = url;
+      mathDialog.showModal();
+    };
     tools.append(button);
   }
   heading.append(selectors,objective,tools);
