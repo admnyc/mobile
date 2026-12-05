@@ -31,3 +31,28 @@ html body #objective-phase-progress#objective-phase-progress > #objective-passin
 html body #materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail {display:block!important;height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important}
 html body #materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail > #material-frame#material-frame {height:100%!important;min-height:100%!important;width:100%!important}
 html body #materials-dialog#materials-dialog #material-content-viewport#material-content-viewport > #nexus-overview-framing#nexus-overview-framing#nexus-overview-framing {display:none!important}
+
+/* Let the lesson flow down the page instead of scrolling inside a fixed window. */
+html,html body {height:auto!important;min-height:100%;overflow:visible!important}
+html body main.shell.shell {height:auto!important;min-height:100dvh!important;overflow:visible!important}
+html body #learning-header#learning-header {max-height:none!important;overflow:visible!important}
+html body #lesson-panes#lesson-panes,
+html body #materials-dialog#materials-dialog,
+html body #materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail,
+html body #materials-dialog #material-content-viewport#material-content-viewport {
+ height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important;
+}
+html body #materials-dialog#materials-dialog {border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #materials-dialog #material-content-viewport#material-content-viewport > #material-frame#material-frame {
+ height:var(--mobile-lesson-height,600px)!important;min-height:0!important;max-height:none!important;border:0!important;
+}
+html body #materials-dialog#materials-dialog #material-content-viewport#material-content-viewport.has-passage-control-rail > #material-frame#material-frame {
+ height:var(--mobile-lesson-height,600px)!important;min-height:0!important;max-height:none!important;
+}
+html body main.shell.shell {max-height:none!important}
+html body #lesson-panes#lesson-panes,
+html body #materials-dialog#materials-dialog,
+html body #materials-dialog#materials-dialog #material-content-viewport#material-content-viewport {
+ height:auto!important;max-height:none!important;overflow:visible!important;contain:none!important;
+}
+html body {position:static!important;inset:auto!important}

@@ -43,23 +43,50 @@
   header.prepend(heading);
   header.append(document.getElementById('objective-phase-progress'));
   const frame = document.getElementById('material-frame');
+  let observedDocument;
+  let contentObserver;
+  let pendingHeight;
+  function fitLesson() {
+    cancelAnimationFrame(pendingHeight);
+    pendingHeight = requestAnimationFrame(() => {
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      const height = Math.ceil(doc.body.getBoundingClientRect().height);
+      if (height > 0) {
+        const value = height + 24 + 'px';
+        if (frame.style.height !== value) frame.style.setProperty('height',value,'important');
+      }
+    });
+  }
   function simplifyLesson() {
     let doc;
     try {doc = frame.contentDocument;} catch {return;}
-    if (!doc?.head || doc.getElementById('mobile-lesson-content')) return;
+    if (!doc?.head) return;
+    if (observedDocument !== doc) {
+      contentObserver?.disconnect();
+      observedDocument = doc;
+      contentObserver = new ResizeObserver(fitLesson);
+      contentObserver.observe(doc.body);
+      doc.fonts?.ready.then(fitLesson);
+      doc.addEventListener('load',fitLesson,true);
+    }
+    if (doc.getElementById('mobile-lesson-content')) return;
     const style = doc.createElement('style');
     style.id = 'mobile-lesson-content';
     style.textContent = `
       .heading-controls-menu,.box-read-aloud,.animate-passage-button,.animate-box-button,
       .pane-ink-tools,.lesson-worked-controls,.closure-card-controls,.digital-side-column,
       .lesson-objective-row,.framing-tag {display:none!important}
-      html,body {background:white!important}
+      html,body {background:white!important;height:auto!important;min-height:0!important;overflow:visible!important}
       main.lesson,.lesson {padding:10px!important;max-width:100%!important}
       .section-question-grid,.practice-answer-layout {display:block!important}
       .section-question-card,.problem-question-card {width:100%!important;min-height:0!important}
     `;
     doc.head.append(style);
+    fitLesson();
   }
+  new MutationObserver(fitLesson).observe(frame,{attributes:true,attributeFilter:['style']});
   frame.addEventListener('load',simplifyLesson);
+  window.addEventListener('resize',fitLesson);
   simplifyLesson();
 })();
